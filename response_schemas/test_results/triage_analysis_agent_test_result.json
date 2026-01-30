@@ -1,0 +1,31 @@
+{
+  "agent_name": "Triage Analysis Agent",
+  "agent_id": "697d15bfd36f070193f5c77d",
+  "test_message": "Analyze the current escalation queue and provide prioritization recommendations for today's assignments. We have 15 open escalations.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-30T20:36:47.211615",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "queue_summary": {
+        "total_escalations": 0,
+        "critical_count": 0,
+        "high_priority_count": 0,
+        "sla_at_risk_count": 0
+      },
+      "priority_items": [],
+      "daily_action_priorities": [
+        "No escalation data provided. Please connect the Escalation Data Connector or provide queue details (severity, age, SLA, etc.) to enable analysis."
+      ],
+      "insights": "Unable to analyze or prioritize as current escalation queue data is not present."
+    },
+    "metadata": {
+      "agent_name": "Triage Analysis Agent",
+      "timestamp": "2024-06-11T12:00:00Z",
+      "analysis_type": "queue_triage"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"queue_summary\": {\n      \"total_escalations\": 0,\n      \"critical_count\": 0,\n      \"high_priority_count\": 0,\n      \"sla_at_risk_count\": 0\n    },\n    \"priority_items\": [],\n    \"daily_action_priorities\": [\n      \"No escalation data provided. Please connect the Escalation Data Connector or provide queue details (severity, age, SLA, etc.) to enable analysis.\"\n    ],\n    \"insights\": \"Unable to analyze or prioritize as current escalation queue data is not present.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Triage Analysis Agent\",\n    \"timestamp\": \"2024-06-11T12:00:00Z\",\n    \"analysis_type\": \"queue_triage\"\n  }\n}"
+}

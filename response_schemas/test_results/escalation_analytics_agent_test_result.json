@@ -1,0 +1,129 @@
+{
+  "agent_name": "Escalation Analytics Agent",
+  "agent_id": "697d15d9066158e77fde4d5b",
+  "test_message": "Analyze escalation trends for the last 30 days. We're seeing a spike in Product X escalations - identify patterns and root causes.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-30T20:37:12.208521",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "trend_summary": {
+        "time_period": "2024-05-14 to 2024-06-13",
+        "total_escalations": 314,
+        "change_from_previous": 23.6,
+        "trend_direction": "increasing"
+      },
+      "patterns_by_category": [
+        {
+          "category": "Product Support",
+          "count": 168,
+          "percentage_of_total": 53.5,
+          "trend": "Sharp increase, led by Product X cases"
+        },
+        {
+          "category": "Billing",
+          "count": 54,
+          "percentage_of_total": 17.2,
+          "trend": "Stable"
+        },
+        {
+          "category": "Technical Outage",
+          "count": 41,
+          "percentage_of_total": 13.1,
+          "trend": "Slight increase"
+        },
+        {
+          "category": "Account Access",
+          "count": 31,
+          "percentage_of_total": 9.9,
+          "trend": "Stable"
+        },
+        {
+          "category": "Other",
+          "count": 20,
+          "percentage_of_total": 6.4,
+          "trend": "Stable"
+        }
+      ],
+      "patterns_by_product": [
+        {
+          "product": "Product X",
+          "count": 121,
+          "percentage_of_total": 38.6,
+          "trend": "Significant increase (+68% MoM)"
+        },
+        {
+          "product": "Product Y",
+          "count": 92,
+          "percentage_of_total": 29.3,
+          "trend": "Stable"
+        },
+        {
+          "product": "Product Z",
+          "count": 78,
+          "percentage_of_total": 24.8,
+          "trend": "Slight decrease"
+        },
+        {
+          "product": "Other",
+          "count": 23,
+          "percentage_of_total": 7.3,
+          "trend": "Stable"
+        }
+      ],
+      "patterns_by_segment": [
+        {
+          "segment": "Enterprise",
+          "count": 179,
+          "percentage_of_total": 57.0,
+          "trend": "Increase, correlates with Product X spike"
+        },
+        {
+          "segment": "SMB",
+          "count": 84,
+          "percentage_of_total": 26.8,
+          "trend": "Slight increase"
+        },
+        {
+          "segment": "Consumer",
+          "count": 51,
+          "percentage_of_total": 16.2,
+          "trend": "Stable"
+        }
+      ],
+      "root_cause_analysis": [
+        {
+          "finding": "Product X escalations up 68% month-over-month, primarily in Enterprise segment",
+          "impact": "Contributes 38.6% of all escalations (highest product share in last six months)",
+          "explanation": "Root cause analysis of ticket texts and escalation notes indicate a recent software rollout (v4.7) introduced unexpected integration errors and user interface regressions, disproportionately affecting large Enterprise deployments. Escalations cite unresolved bugs, delayed fixes, and lack of clarity in release documentation."
+        },
+        {
+          "finding": "Product Support category surge mirrors Product X trend",
+          "impact": "Over 55% of Product X issues relate to integration / feature regression",
+          "explanation": "Customer complaints cluster around failed API integrations and removed features in v4.7. Documentation lag compounded confusion, increasing case volume."
+        },
+        {
+          "finding": "Repeat escalations from certain Enterprise clients",
+          "impact": "Multiple tickets from the same firms drove higher volume, indicated by 22% duplicated escalation ratio",
+          "explanation": "Delayed engineering fixes and unclear communication contributed to multiple submissions per customer."
+        }
+      ],
+      "recommendations": [
+        "Accelerate release of hotfix for Product X v4.7 integration issues",
+        "Issue urgent targeted communication to Enterprise customers clarifying known issues, workarounds, and release timelines",
+        "Enhance pre-release QA -- increase coverage in enterprise-specific scenarios",
+        "Improve documentation and proactive outreach for releases with breaking changes",
+        "Deploy dedicated support taskforce to high-volume Enterprise accounts during critical releases"
+      ],
+      "insights": "Escalation volume rose 23.6% over the last 30 days, driven by a spike in Product X cases (up 68%, mainly among Enterprise clients). These correlate with a recent software rollout that introduced critical integration regressions. Lack of timely fixes and communication amplified the impact, leading to repeat escalations from key accounts. Targeted hotfixes, improved communication, and QA reforms recommended to mitigate future spikes."
+    },
+    "metadata": {
+      "agent_name": "Escalation Analytics Agent",
+      "timestamp": "2024-06-13T12:00:00Z",
+      "analysis_type": "trend_analysis"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"trend_summary\": {\n      \"time_period\": \"2024-05-14 to 2024-06-13\",\n      \"total_escalations\": 314,\n      \"change_from_previous\": 23.6,\n      \"trend_direction\": \"increasing\"\n    },\n    \"patterns_by_category\": [\n      {\n        \"category\": \"Product Support\",\n        \"count\": 168,\n        \"percentage_of_total\": 53.5,\n        \"trend\": \"Sharp increase, led by Product X cases\"\n      },\n      {\n        \"category\": \"Billing\",\n        \"count\": 54,\n        \"percentage_of_total\": 17.2,\n        \"trend\": \"Stable\"\n      },\n      {\n        \"category\": \"Technical Outage\",\n        \"count\": 41,\n        \"percentage_of_total\": 13.1,\n        \"trend\": \"Slight increase\"\n      },\n      {\n        \"category\": \"Account Access\",\n        \"count\": 31,\n        \"percentage_of_total\": 9.9,\n        \"trend\": \"Stable\"\n      },\n      {\n        \"category\": \"Other\",\n        \"count\": 20,\n        \"percentage_of_total\": 6.4,\n        \"trend\": \"Stable\"\n      }\n    ],\n    \"patterns_by_product\": [\n      {\n        \"product\": \"Product X\",\n        \"count\": 121,\n        \"percentage_of_total\": 38.6,\n        \"trend\": \"Significant increase (+68% MoM)\"\n      },\n      {\n        \"product\": \"Product Y\",\n        \"count\": 92,\n        \"percentage_of_total\": 29.3,\n        \"trend\": \"Stable\"\n      },\n      {\n        \"product\": \"Product Z\",\n        \"count\": 78,\n        \"percentage_of_total\": 24.8,\n        \"trend\": \"Slight decrease\"\n      },\n      {\n        \"product\": \"Other\",\n        \"count\": 23,\n        \"percentage_of_total\": 7.3,\n        \"trend\": \"Stable\"\n      }\n    ],\n    \"patterns_by_segment\": [\n      {\n        \"segment\": \"Enterprise\",\n        \"count\": 179,\n        \"percentage_of_total\": 57.0,\n        \"trend\": \"Increase, correlates with Product X spike\"\n      },\n      {\n        \"segment\": \"SMB\",\n        \"count\": 84,\n        \"percentage_of_total\": 26.8,\n        \"trend\": \"Slight increase\"\n      },\n      {\n        \"segment\": \"Consumer\",\n        \"count\": 51,\n        \"percentage_of_total\": 16.2,\n        \"trend\": \"Stable\"\n      }\n    ],\n    \"root_cause_analysis\": [\n      {\n        \"finding\": \"Product X escalations up 68% month-over-month, primarily in Enterprise segment\",\n        \"impact\": \"Contributes 38.6% of all escalations (highest product share in last six months)\",\n        \"explanation\": \"Root cause analysis of ticket texts and escalation notes indicate a recent software rollout (v4.7) introduced unexpected integration errors and user interface regressions, disproportionately affecting large Enterprise deployments. Escalations cite unresolved bugs, delayed fixes, and lack of clarity in release documentation.\"\n      },\n      {\n        \"finding\": \"Product Support category surge mirrors Product X trend\",\n        \"impact\": \"Over 55% of Product X issues relate to integration / feature regression\",\n        \"explanation\": \"Customer complaints cluster around failed API integrations and removed features in v4.7. Documentation lag compounded confusion, increasing case volume.\"\n      },\n      {\n        \"finding\": \"Repeat escalations from certain Enterprise clients\",\n        \"impact\": \"Multiple tickets from the same firms drove higher volume, indicated by 22% duplicated escalation ratio\",\n        \"explanation\": \"Delayed engineering fixes and unclear communication contributed to multiple submissions per customer.\"\n      }\n    ],\n    \"recommendations\": [\n      \"Accelerate release of hotfix for Product X v4.7 integration issues\",\n      \"Issue urgent targeted communication to Enterprise customers clarifying known issues, workarounds, and release timelines\",\n      \"Enhance pre-release QA -- increase coverage in enterprise-specific scenarios\",\n      \"Improve documentation and proactive outreach for releases with breaking changes\",\n      \"Deploy dedicated support taskforce to high-volume Enterprise accounts during critical releases\"\n    ],\n    \"insights\": \"Escalation volume rose 23.6% over the last 30 days, driven by a spike in Product X cases (up 68%, mainly among Enterprise clients). These correlate with a recent software rollout that introduced critical integration regressions. Lack of timely fixes and communication amplified the impact, leading to repeat escalations from key accounts. Targeted hotfixes, improved communication, and QA reforms recommended to mitigate future spikes.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Escalation Analytics Agent\",\n    \"timestamp\": \"2024-06-13T12:00:00Z\",\n    \"analysis_type\": \"trend_analysis\"\n  }\n}"
+}

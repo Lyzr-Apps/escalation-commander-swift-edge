@@ -1,0 +1,246 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "697d15f8066158e77fde4d5f",
+  "agent_purpose": "custom",
+  "description": "Generates comprehensive weekly/monthly narrative reports with metrics, explanations, root cause analysis, and recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "report_metadata": {
+        "report_type": "string",
+        "period_start": "string",
+        "period_end": "string",
+        "generated_at": "string"
+      },
+      "executive_summary": "string",
+      "key_metrics": {
+        "total_escalations": "number",
+        "change_from_previous": "number",
+        "avg_resolution_time_hours": "number",
+        "sla_compliance_rate": "number",
+        "critical_escalations": "number"
+      },
+      "whats_happening": [
+        {
+          "observation": "string",
+          "metric": "string",
+          "context": "string"
+        }
+      ],
+      "why_its_happening": [
+        {
+          "trend": "string",
+          "root_cause": "string",
+          "supporting_data": "string"
+        }
+      ],
+      "recommended_actions": [
+        {
+          "priority": "string",
+          "action": "string",
+          "expected_impact": "string",
+          "owner": "string"
+        }
+      ],
+      "highlights": [
+        "string"
+      ],
+      "narrative_sections": {
+        "overview": "string",
+        "trends_analysis": "string",
+        "areas_of_concern": "string",
+        "positive_developments": "string",
+        "next_steps": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "report_format": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "report_metadata": {
+        "report_type": "weekly",
+        "period_start": "2026-01-20T00:00:00Z",
+        "period_end": "2026-01-26T23:59:59Z",
+        "generated_at": "2026-01-27T08:00:00Z"
+      },
+      "executive_summary": "During the week of January 20-26, 2026, total escalations remained steady with a minor decrease compared to the previous week. The average resolution time showed modest improvement, and SLA compliance edged upward. However, there was a marked uptick in critical escalations linked primarily to recurring software deployment issues. Prompt action, especially cross-team collaboration, is required to address root causes and maintain service quality.",
+      "key_metrics": {
+        "total_escalations": 54,
+        "change_from_previous": -3.6,
+        "avg_resolution_time_hours": 19.2,
+        "sla_compliance_rate": 91.7,
+        "critical_escalations": 8
+      },
+      "whats_happening": [
+        {
+          "observation": "Slight decrease in total escalations week-over-week",
+          "metric": "total_escalations",
+          "context": "Total escalations dropped by 3.6% from last week's 56 cases to 54 this week, suggesting stabilization following the new support workflows introduced earlier this month."
+        },
+        {
+          "observation": "Resolution times have slightly improved",
+          "metric": "avg_resolution_time_hours",
+          "context": "Average resolution time fell from 20.8 to 19.2 hours, a positive sign attributed to the revised escalation handoff protocols."
+        },
+        {
+          "observation": "Critical escalations increased",
+          "metric": "critical_escalations",
+          "context": "Critical escalations rose to 8 from 5 last week, primarily associated with recurrent customer-impacting issues in the January 23rd software deployment."
+        },
+        {
+          "observation": "SLA compliance rate improved",
+          "metric": "sla_compliance_rate",
+          "context": "SLA compliance ticked upward by 1.2%, now at 91.7%, largely due to improved triage procedures."
+        }
+      ],
+      "why_its_happening": [
+        {
+          "trend": "Critical escalations trending upward",
+          "root_cause": "Linked to the software deployment on January 23rd, which introduced unanticipated performance issues affecting high-priority accounts.",
+          "supporting_data": "Of the 8 critical cases, 5 are directly tied to the deployment, all raised within 24 hours after release."
+        },
+        {
+          "trend": "Improved resolution times and SLA compliance",
+          "root_cause": "Successful rollout of revised handoff and triage processes across the support organization.",
+          "supporting_data": "Resolution times decreased by 7.7%, and SLA breaches decreased by 10%."
+        }
+      ],
+      "recommended_actions": [
+        {
+          "priority": "high",
+          "action": "Initiate a cross-functional post-mortem on the January 23 software deployment to identify process and QA gaps.",
+          "expected_impact": "Prevent recurrence of deployment-related critical escalations; improve release reliability.",
+          "owner": "Engineering & QA Leads"
+        },
+        {
+          "priority": "medium",
+          "action": "Continue monitoring escalation trends and reinforce the revised handoff process.",
+          "expected_impact": "Sustain resolution time improvements and further increase SLA compliance.",
+          "owner": "Support Operations Manager"
+        },
+        {
+          "priority": "low",
+          "action": "Provide targeted training on proactive customer communication for support staff handling critical escalations.",
+          "expected_impact": "Enhance customer satisfaction during high-severity incidents.",
+          "owner": "Customer Success Trainer"
+        }
+      ],
+      "highlights": [
+        "SLA compliance rate surpassed 91% for the first time in 8 weeks.",
+        "Critical escalation volume warrants immediate follow-up with Engineering.",
+        "Evidence of successful adoption of new workflow processes reducing average resolution time."
+      ],
+      "narrative_sections": {
+        "overview": "The overall escalation landscape this week is characterized by stable volumes, slowly improving operational benchmarks, and several important lessons from recent critical incidents. The organization responded effectively to workflow changes but must now tackle emergent challenges arising from product releases.",
+        "trends_analysis": "While overall escalations and resolution times indicate ongoing operational improvements, the short spike in critical cases is a warning signal. Analysis confirms this is attributable to a single software deployment event.",
+        "areas_of_concern": "The primary area for concern is the root cause and downstream impact of critical escalations tied to the January 23 deployment. Without a review and corrective measures, repeated disruptions may occur.",
+        "positive_developments": "Improvements in handoff and triage processes continue to yield reductions in resolution time and enhanced SLA compliance, reflecting more efficient and consistent support operations.",
+        "next_steps": "Immediate priority is a structured post-mortem on the recent deployment, plus monitoring of ongoing trends to ensure workflow improvements are sustained. Initiate targeted communications training for staff to further enhance the critical escalation experience."
+      }
+    },
+    "metadata": {
+      "agent_name": "Report Generator Agent",
+      "timestamp": "2026-01-27T08:00:00Z",
+      "report_format": "narrative"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-30T20:37:48.935649",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "report_metadata": {
+        "report_type": "weekly",
+        "period_start": "2026-01-20T00:00:00Z",
+        "period_end": "2026-01-26T23:59:59Z",
+        "generated_at": "2026-01-27T08:00:00Z"
+      },
+      "executive_summary": "During the week of January 20-26, 2026, total escalations remained steady with a minor decrease compared to the previous week. The average resolution time showed modest improvement, and SLA compliance edged upward. However, there was a marked uptick in critical escalations linked primarily to recurring software deployment issues. Prompt action, especially cross-team collaboration, is required to address root causes and maintain service quality.",
+      "key_metrics": {
+        "total_escalations": 54,
+        "change_from_previous": -3.6,
+        "avg_resolution_time_hours": 19.2,
+        "sla_compliance_rate": 91.7,
+        "critical_escalations": 8
+      },
+      "whats_happening": [
+        {
+          "observation": "Slight decrease in total escalations week-over-week",
+          "metric": "total_escalations",
+          "context": "Total escalations dropped by 3.6% from last week's 56 cases to 54 this week, suggesting stabilization following the new support workflows introduced earlier this month."
+        },
+        {
+          "observation": "Resolution times have slightly improved",
+          "metric": "avg_resolution_time_hours",
+          "context": "Average resolution time fell from 20.8 to 19.2 hours, a positive sign attributed to the revised escalation handoff protocols."
+        },
+        {
+          "observation": "Critical escalations increased",
+          "metric": "critical_escalations",
+          "context": "Critical escalations rose to 8 from 5 last week, primarily associated with recurrent customer-impacting issues in the January 23rd software deployment."
+        },
+        {
+          "observation": "SLA compliance rate improved",
+          "metric": "sla_compliance_rate",
+          "context": "SLA compliance ticked upward by 1.2%, now at 91.7%, largely due to improved triage procedures."
+        }
+      ],
+      "why_its_happening": [
+        {
+          "trend": "Critical escalations trending upward",
+          "root_cause": "Linked to the software deployment on January 23rd, which introduced unanticipated performance issues affecting high-priority accounts.",
+          "supporting_data": "Of the 8 critical cases, 5 are directly tied to the deployment, all raised within 24 hours after release."
+        },
+        {
+          "trend": "Improved resolution times and SLA compliance",
+          "root_cause": "Successful rollout of revised handoff and triage processes across the support organization.",
+          "supporting_data": "Resolution times decreased by 7.7%, and SLA breaches decreased by 10%."
+        }
+      ],
+      "recommended_actions": [
+        {
+          "priority": "high",
+          "action": "Initiate a cross-functional post-mortem on the January 23 software deployment to identify process and QA gaps.",
+          "expected_impact": "Prevent recurrence of deployment-related critical escalations; improve release reliability.",
+          "owner": "Engineering & QA Leads"
+        },
+        {
+          "priority": "medium",
+          "action": "Continue monitoring escalation trends and reinforce the revised handoff process.",
+          "expected_impact": "Sustain resolution time improvements and further increase SLA compliance.",
+          "owner": "Support Operations Manager"
+        },
+        {
+          "priority": "low",
+          "action": "Provide targeted training on proactive customer communication for support staff handling critical escalations.",
+          "expected_impact": "Enhance customer satisfaction during high-severity incidents.",
+          "owner": "Customer Success Trainer"
+        }
+      ],
+      "highlights": [
+        "SLA compliance rate surpassed 91% for the first time in 8 weeks.",
+        "Critical escalation volume warrants immediate follow-up with Engineering.",
+        "Evidence of successful adoption of new workflow processes reducing average resolution time."
+      ],
+      "narrative_sections": {
+        "overview": "The overall escalation landscape this week is characterized by stable volumes, slowly improving operational benchmarks, and several important lessons from recent critical incidents. The organization responded effectively to workflow changes but must now tackle emergent challenges arising from product releases.",
+        "trends_analysis": "While overall escalations and resolution times indicate ongoing operational improvements, the short spike in critical cases is a warning signal. Analysis confirms this is attributable to a single software deployment event.",
+        "areas_of_concern": "The primary area for concern is the root cause and downstream impact of critical escalations tied to the January 23 deployment. Without a review and corrective measures, repeated disruptions may occur.",
+        "positive_developments": "Improvements in handoff and triage processes continue to yield reductions in resolution time and enhanced SLA compliance, reflecting more efficient and consistent support operations.",
+        "next_steps": "Immediate priority is a structured post-mortem on the recent deployment, plus monitoring of ongoing trends to ensure workflow improvements are sustained. Initiate targeted communications training for staff to further enhance the critical escalation experience."
+      }
+    },
+    "metadata": {
+      "agent_name": "Report Generator Agent",
+      "timestamp": "2026-01-27T08:00:00Z",
+      "report_format": "narrative"
+    }
+  },
+  "test_passed": true
+}

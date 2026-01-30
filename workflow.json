@@ -1,0 +1,129 @@
+{
+  "workflow": {
+    "name": "Escalations Agent Dashboard",
+    "description": "Multiple independent agents for escalation management: triage analysis, analytics, and reporting",
+    "type": "independent_agents",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Trigger",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 300
+        }
+      },
+      {
+        "id": "triage_agent",
+        "type": "Agent",
+        "label": "Triage Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697d15bfd36f070193f5c77d",
+        "position": {
+          "x": 400,
+          "y": 100
+        }
+      },
+      {
+        "id": "analytics_agent",
+        "type": "Agent",
+        "label": "Escalation Analytics Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697d15d9066158e77fde4d5b",
+        "position": {
+          "x": 400,
+          "y": 300
+        }
+      },
+      {
+        "id": "report_agent",
+        "type": "Agent",
+        "label": "Report Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697d15f8066158e77fde4d5f",
+        "position": {
+          "x": 400,
+          "y": 500
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Agent Response",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 300
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "triage_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "analytics_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "report_agent"
+      },
+      {
+        "source": "triage_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "analytics_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "report_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "Triage Analysis Agent",
+      "agent_id": "697d15bfd36f070193f5c77d",
+      "description": "Analyzes current escalation queue, identifies high-priority items based on severity/aging/SLA risk, and recommends daily action priorities",
+      "type": "independent",
+      "trigger": "Analyze Queue button on Operations View",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["escalation_data_connector"],
+      "response_schema": "response_schemas/triage_analysis_agent_response.json"
+    },
+    {
+      "name": "Escalation Analytics Agent",
+      "agent_id": "697d15d9066158e77fde4d5b",
+      "description": "Performs trend analysis on escalation data, identifies patterns by category/product/segment, and explains root causes behind metric changes",
+      "type": "independent",
+      "trigger": "Generate Insights button on Analytics View",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": ["escalation_data_connector"],
+      "response_schema": "response_schemas/escalation_analytics_agent_response.json"
+    },
+    {
+      "name": "Report Generator Agent",
+      "agent_id": "697d15f8066158e77fde4d5f",
+      "description": "Creates weekly/monthly narrative reports combining metrics with contextual explanations of what's happening, why, and recommended actions",
+      "type": "independent",
+      "trigger": "Generate Report button on Reports View",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": ["escalation_data_connector"],
+      "response_schema": "response_schemas/report_generator_agent_response.json"
+    }
+  ]
+}

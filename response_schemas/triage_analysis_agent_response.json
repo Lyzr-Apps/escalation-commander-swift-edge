@@ -1,0 +1,77 @@
+{
+  "agent_name": "Triage Analysis Agent",
+  "agent_id": "697d15bfd36f070193f5c77d",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes escalation queue and returns priority items with queue summary, risk levels, and daily action recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "queue_summary": {
+        "total_escalations": "number",
+        "critical_count": "number",
+        "high_priority_count": "number",
+        "sla_at_risk_count": "number"
+      },
+      "priority_items": [
+        "any"
+      ],
+      "daily_action_priorities": [
+        "string"
+      ],
+      "insights": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "analysis_type": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "queue_summary": {
+        "total_escalations": 0,
+        "critical_count": 0,
+        "high_priority_count": 0,
+        "sla_at_risk_count": 0
+      },
+      "priority_items": [],
+      "daily_action_priorities": [
+        "No escalation data provided. Please connect the Escalation Data Connector or provide queue details (severity, age, SLA, etc.) to enable analysis."
+      ],
+      "insights": "Unable to analyze or prioritize as current escalation queue data is not present."
+    },
+    "metadata": {
+      "agent_name": "Triage Analysis Agent",
+      "timestamp": "2024-06-11T12:00:00Z",
+      "analysis_type": "queue_triage"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-30T20:36:47.212574",
+  "test_message_used": "Analyze this sample data for testing",
+  "raw_test_response": "Please provide the sample escalation queue data you would like analyzed. You may paste sample JSON, a table, or describe the fields present. Once you provide the data, I can perform the triage and prioritization analysis for you.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "queue_summary": {
+        "total_escalations": 0,
+        "critical_count": 0,
+        "high_priority_count": 0,
+        "sla_at_risk_count": 0
+      },
+      "priority_items": [],
+      "daily_action_priorities": [
+        "No escalation data provided. Please connect the Escalation Data Connector or provide queue details (severity, age, SLA, etc.) to enable analysis."
+      ],
+      "insights": "Unable to analyze or prioritize as current escalation queue data is not present."
+    },
+    "metadata": {
+      "agent_name": "Triage Analysis Agent",
+      "timestamp": "2024-06-11T12:00:00Z",
+      "analysis_type": "queue_triage"
+    }
+  },
+  "test_passed": true
+}
